@@ -1,0 +1,5 @@
+# demo.py and basic request construction use Python standard library.
+numpy>=1.26,<3
+PyYAML>=6,<7
+# BERTScore optional dependencies must follow the original version manifest;
+# installing this file alone does not establish BERTScore reproducibility.

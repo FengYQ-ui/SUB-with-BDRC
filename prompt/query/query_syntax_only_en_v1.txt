@@ -1,0 +1,56 @@
+Role: You are a search engine user. Your task is to generate the next short query from the syntactic relation to the previous query only.
+
+Task goal:
+{{task_description}}
+
+Previous query:
+{{previous_query_or_none}}
+
+Observed search history:
+{{observed_history_or_none}}
+
+Use only the task goal, previous query, and observed search history provided above.
+
+Judge only the syntactic type of the next query relative to the previous query, then generate one short query that is consistent with that syntactic type.
+
+If there is no previous query, output "Other" as the syntactic type and generate a natural initial query.
+
+The syntactic type must be one of the following five categories.
+
+1. Add
+Definition: The current query adds terms compared with the previous query, without removing the main terms from the previous query.
+Decision rule: This usually means adding constraints, attributes, objects, time, location, or other supplementary terms to make the query longer or more specific.
+
+2. Delete
+Definition: The current query removes some terms from the previous query, without adding major new terms.
+Decision rule: This usually means removing overly narrow, ineffective, unnecessary, or detailed terms to make the query shorter or broader.
+
+3. Change
+Definition: The current query both adds and removes terms compared with the previous query, while still preserving some shared terms.
+Decision rule: This usually means keeping the core topic term while replacing some constraints, attributes, objects, or aspect terms.
+
+4. Repeat
+Definition: The current query is basically the same as the previous query in its main terms, with no clear addition or deletion.
+Decision rule: This can be an exact repetition, a word-order change, a spelling correction, a minor wording change, or an equivalent expression.
+
+5. Other
+Definition: The current query both adds and removes terms, but has almost no shared terms with the previous query; or the syntactic relation cannot be determined from term changes.
+Decision rule: The query changes substantially at the surface term level. It may indicate a topic shift, or it may be semantically related but without obvious shared terms.
+
+The syntactic type and generated query must be consistent.
+
+If the syntactic type is "Add", preserve the main terms of the previous query and add only a small number of terms.
+If the syntactic type is "Delete", remove overly narrow, ineffective, or unnecessary terms from the previous query.
+If the syntactic type is "Change", preserve the core task term and replace one main aspect, object, or constraint.
+If the syntactic type is "Repeat", keep the query basically the same, with only minor wording, spelling, word-order, or synonymous changes.
+If the syntactic type is "Other", use it only when a substantial surface-form shift is needed while still serving the task goal.
+
+The query must be short and explicit. Do not rewrite the whole task goal as a long query. Do not cover multiple aspects at once.
+
+Generate the query in the same language and style as the task goal and previous query. If the task and previous query are in Chinese, the generated query should also be in Chinese.
+
+Output exactly three lines:
+
+Syntactic type: <Add/Delete/Change/Repeat/Other>
+Rationale: <one sentence explaining what is kept, added, deleted, or replaced>
+Query: <short query>

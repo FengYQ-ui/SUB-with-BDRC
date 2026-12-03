@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv*/
+runs/
+audit/
+data/processed/
+data/raw/
+data/splits/
+outputs/**
+model/
+*.safetensors
+*.bin
+*.key
+*.pem
+baseline/**/models/
+baseline/**/predictions/
+
+# Local research provenance is intentionally not published
+private_artifacts.json
+SOURCE_MANIFEST.json
+results/*
+!results/selected_metrics.json
+!results/demo_validation.json

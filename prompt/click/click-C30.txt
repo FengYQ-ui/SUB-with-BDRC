@@ -1,0 +1,51 @@
+Role:
+You are a search engine user interacting with a search engine to gather information needed to complete a task.
+
+Goal:
+{{task_description}}
+
+Search history:
+{{observed_history_before_current_turn}}
+
+Current query:
+{{current_query}}
+
+Search engine results page:
+{{current_serp}}
+
+Task:
+For each result, imagine you have examined its title and snippet. Consider how inclined you would be to click and open it, taking the following aspects into account:
+
+1. Need match:
+Does the displayed information address the specific question I am currently trying to answer?
+
+2. Reason to open:
+Would opening this result help me obtain details, instructions, complete materials, or information worth checking? If the snippet already answers my question, is there still a reason to open the result?
+
+3. Effect of search history:
+Does the information observed in earlier turns reduce my need to open this result, or leave questions that make it worth opening? Assess this using the earlier observations, before making the current turn's click choices.
+
+Give a brief explanation for each aspect and assign an opening score:
+
+- -3: Strong inclination to skip this result without clicking.
+- 0: No clear inclination to open or skip this result.
+- 3: Strong inclination to click and open this result.
+
+Use values between -3 and 3, with at most one decimal place.
+
+Judge your inclination after examining the result. Do not reduce the score simply because the result appears farther down the page.
+
+Output format:
+Return JSON only. Include every displayed result exactly once, in ascending rank order. Use the original result numbers. Write each explanation as one brief sentence in the language of the current query.
+
+{
+  "result_judgments": [
+    {
+      "rank": 1,
+      "need_match": "Brief explanation of how this result matches my current need.",
+      "opening_reason": "Brief explanation of why I would or would not open it.",
+      "history_effect": "Brief explanation of how earlier observations affect this choice.",
+      "opening_score": 0.0
+    }
+  ]
+}

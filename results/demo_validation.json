@@ -1,0 +1,28 @@
+{
+  "demo_passed": true,
+  "output": {
+    "synthetic_example": true,
+    "research_result": false,
+    "click_scores": [
+      2.2,
+      1.8,
+      0.4,
+      1.8,
+      3.0
+    ],
+    "predicted_clicks": [
+      1,
+      2,
+      5
+    ],
+    "stop_labels": [
+      "uncertain",
+      "likely"
+    ],
+    "stop": true,
+    "api_called": false
+  },
+  "broken_document_links": [],
+  "api_called": false,
+  "metrics_recalculated": false
+}

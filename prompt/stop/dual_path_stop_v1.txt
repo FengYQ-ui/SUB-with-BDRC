@@ -1,0 +1,57 @@
+Predict two separate stop tendencies after the current query turn. Each tendency is a prediction about whether the user is more likely to end the search, not a record of observed satisfaction or frustration.
+
+INPUT
+
+Task description:
+{task_description}
+
+Observed query and click history through the current turn:
+{query_click_history}
+
+Current search results page:
+{current_serp}
+
+Observed clicks in the current turn:
+{current_clicks}
+
+Current need record:
+{current_need_state}
+
+INFORMATION-BASED TENDENCY
+
+Using the task, the observed queries, the selected results, the current results, and the current need record, judge whether the user is more likely to end the search because the information already shown supports stopping.
+The need record is a provisional interpretation. Check it against the original task and history.
+A relevant title or a click does not by itself mean that the information is sufficient.
+A specific result may be a useful entry. Do not invent page text that was not supplied.
+
+LOW-RETURN TENDENCY
+
+Using the observable earlier attempts and the current results, judge whether the user is more likely to end the search rather than issue another query.
+A mismatch, an absence of clicks, or a repeated reformulation does not by itself determine stopping.
+Do not claim to know the user's patience, remaining time, or every query the user could form.
+On the first turn there is no earlier attempt. Do not invent a history of continued blockage.
+
+LABELS
+
+Use exactly one of likely, unlikely, or uncertain for each tendency.
+uncertain means the supplied input is not sufficient for a definite judgment. It is not a missing value and it is not a parse failure.
+
+OUTPUT
+
+Return only valid JSON with exactly these fields:
+
+{
+  "information_based_stop": "uncertain",
+  "information_evidence_ids": [],
+  "information_reason": "Brief evidence-based explanation.",
+  "low_return_based_stop": "uncertain",
+  "low_return_evidence_ids": [],
+  "low_return_reason": "Brief evidence-based explanation."
+}
+
+The values above are examples, not required answers.
+Each reason must be one English sentence of at most 25 words.
+Cite evidence identifiers from the original query, click, or result fields.
+Do not cite the need record itself as observed evidence.
+Do not state why the user truly stopped.
+Do not add any other field.

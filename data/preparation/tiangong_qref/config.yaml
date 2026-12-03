@@ -1,0 +1,38 @@
+{
+  "schema_version": "TIANGONG_QREF_PREPARATION_CONFIG_v1",
+  "dataset_id": "tiangong_qref",
+  "adapter_class": "dataset_preparation.tiangong_qref.adapter.TiangongQrefAdapter",
+  "input_path": null,
+  "input_path_policy": "required_cli_argument",
+  "output_root": "dataset_preparation/tiangong_qref/artifacts",
+  "cleaning": {
+    "min_valid_results_per_turn": 4,
+    "max_experiment_results_per_turn": 10,
+    "min_valid_turns_per_session": 2,
+    "require_nonempty_result_url": true,
+    "require_nonempty_result_title": true,
+    "deduplicate_displayed_results": false,
+    "snippet_policy": "null_not_provided_by_dataset"
+  },
+  "ordering": {
+    "primary": "start_timestamp",
+    "tie_breaker": "query_id",
+    "source_list_position_is_not_primary": true
+  },
+  "task": {
+    "value": null,
+    "available": false,
+    "provenance": "not_provided_by_dataset"
+  },
+  "evaluation": {
+    "protocol": "stored_serp_replay",
+    "query_requires_prior_retained_search_turn": true,
+    "click_requires_all_raw_clicks_to_map": true,
+    "stop_label_type": "observed_session_end",
+    "all_external_sessions_are_heldout": true
+  },
+  "network": {
+    "allow_api_calls": false,
+    "allow_live_search": false
+  }
+}
