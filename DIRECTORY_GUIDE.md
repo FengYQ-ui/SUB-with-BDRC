@@ -1,31 +1,26 @@
-# 总目录
+# 项目目录
 
 ```text
-search_behavior_ai_product_portfolio/
-├── README.md                      # 产品项目首页
-├── portfolio/                     # 场景、决策、需求草案与示例讲解
-├── simulation/                    # 查询、点击、停止方法代码
-├── prompt/                        # 精选提示词；stop 只保留一份
-├── baseline/                      # 基线实现与参考
-├── data/                          # 数据处理代码，不含研究数据
-├── evaluation/                    # 评价实现供阅读
-├── examples/offline_demo.py        # 可直接运行的合成示例
-├── experiments/                   # 研究辅助代码；所需材料并非全部公开
-├── utils/                         # 共享工具与 API 封装
-├── third_party/                   # 第三方来源代码
-├── results/
-│   ├── selected_metrics.json       # 代表性结果摘要
-│   └── demo_validation.json        # 本次示例检查
-├── docs/
-│   ├── PUBLIC_SCOPE.md             # 公开范围及运行说明
-│   └── THIRD_PARTY.md              # 第三方来源
-├── simulator.py                   # 研究入口供阅读；非完整复现承诺
-├── project_paths.py               # 路径工具
-├── src/                           # 保留的兼容包
-├── requirements*.txt              # 依赖说明
-├── .env.example                   # 空白环境变量模板
-├── .gitignore
-└── REVIEW_BEFORE_UPLOAD.md
+SUB-with-BDRC/
+├── README.md                    # 项目简介、个人贡献与代表性成果
+├── portfolio/                   # 项目案例、设计分析、贡献与示例讲解
+├── simulation/                  # 查询、点击、停止方法
+├── prompt/                      # 精选提示词
+├── baseline/                    # 基线实现
+├── data/                        # 数据处理与抽样代码
+├── evaluation/                  # 指标与实验评价
+├── examples/offline_demo.py      # 合成示例
+├── experiments/                 # 实验辅助实现
+├── utils/                       # 共享工具与 API 封装
+├── third_party/                 # 第三方参考实现
+├── results/                     # 代表性指标与示例检查
+├── docs/                        # 运行材料与来源说明
+├── simulator.py                 # 研究流程入口
+├── project_paths.py             # 路径工具
+├── src/                         # 兼容包
+├── requirements*.txt            # 依赖
+├── .env.example                 # 环境变量模板
+└── .gitignore
 ```
 
-建议阅读 README、产品案例、设计决策和产品需求草案，再运行示例。完整审计、恢复工具与全部实验输出不随此公开目录发布。
+建议从 README 了解项目，再根据关注点查看项目案例、实验分析或具体模块代码。
